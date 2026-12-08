@@ -18,13 +18,13 @@ Taking damage, using pills and getting incapped have no separate penalties. The 
 
 ## SMGs
 
-The silenced SMG deals more damage up close. The Uzi has tighter spread, reloads faster and retains more damage at longer distances.
+The silenced SMG deals more damage up close. The Uzi has tighter spread and reloads faster. With continuous fire while standing still, its estimated damage per clip overtakes the silenced SMG at about 600 Source units.
 
 | Setting | Uzi | Silenced SMG |
 | --- | ---: | ---: |
-| Damage per bullet | 20 | 25 |
-| Added spread per shot | 0.18° | 0.25° |
-| Damage retained per 500 Source units | 84% | 81% |
+| Damage per bullet | 22 | 25 |
+| Added spread per shot | 0.20° | 0.25° |
+| Damage retained per 500 Source units | 79% | 81% |
 | Maximum range (Source units) | 2,500 | 2,200 |
 | Reload time | 1.9 s | 2.24 s |
 
