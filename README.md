@@ -1,16 +1,36 @@
-# CompMod from l4d2center
+# CompMod
 
-Install CompMod on top of [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2-Competitive-Rework).
+CompMod is L4D2Center’s competitive Versus configuration for Left 4 Dead 2.
 
-## Features $\scriptsize\color{gray}\textsf{(differences from ZoneMod)}$
+Install it on top of [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2-Competitive-Rework).
 
-### L4D2Center scoremod
+## Scoring
 
-- Your bonus depends only on your current health, the pills you carry, and your remaining incaps. Damage taken doesn’t enter the calculation.
-- Permanent and temporary HP count equally. As you bleed and lose temporary HP, your bonus gradually drops.
-- Unused pills is worth 50 HP. Each unused incap is worth 30 HP.
-- You start the round with 100 HP, two unused incaps, and one pills (`100 + 2 × 30 + 50 = 210`). That gives you the same bonus as a black-and-white survivor with 210 temporary HP and no pills.
-- Using pills or getting incapped carries no separate penalty. After taking pills or getting revived, you lose bonus as your temporary HP ticks down.
+Each survivor’s bonus depends on three things.
+
+- Current health counts at face value, including temporary HP.
+- Carrying pills adds 50 HP.
+- Each remaining incap adds 30 HP.
+
+A survivor starts with 100 HP, pills and two remaining incaps, for a total of 210. A black-and-white survivor with 210 temporary HP and no pills has the same bonus.
+
+Taking damage, using pills and getting incapped have no separate penalties. The bonus changes as your health, inventory and remaining incaps change. This includes temporary HP bleeding away over time.
+
+## SMGs
+
+The silenced SMG deals more damage up close. The Uzi has tighter spread, reloads faster and retains more damage at longer distances.
+
+| Setting | Uzi | Silenced SMG |
+| --- | ---: | ---: |
+| Damage per bullet | 20 | 25 |
+| Added spread per shot | 0.18° | 0.25° |
+| Damage retained per 500 Source units | 84% | 81% |
+| Maximum range (Source units) | 2,500 | 2,200 |
+| Reload time | 1.9 s | 2.24 s |
+
+Beyond 900 units, the silenced SMG has additional damage falloff that reaches zero at 2,200 units.
+
+CompMod replaces MP5 spawns with silenced SMGs and Desert Rifle spawns with Uzis.
 
 ## Credits
 
