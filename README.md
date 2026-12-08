@@ -12,7 +12,7 @@ Each survivor’s bonus depends on three things.
 - Carrying pills adds 50 HP.
 - Each remaining incap adds 30 HP.
 
-A survivor starts with 100 HP, pills and two remaining incaps, for a total of 210. A black-and-white survivor with 210 temporary HP and no pills has the same bonus.
+A survivor starts with 100 HP, pills and two remaining incaps, for a total of 210 HP. A black-and-white survivor with 210 temporary HP and no pills would have the same bonus.
 
 Taking damage, using pills and getting incapped have no separate penalties. The bonus changes as your health, inventory and remaining incaps change. This includes temporary HP bleeding away over time.
 
