@@ -1,4 +1,6 @@
 /**
+ * CompMod skips the opening drag hit if choking starts first.
+ *
  * Version 2.5 (CompMod)
  * - Added tongue_damage_sound_interval to limit infected hit notifications per grab.
  *
@@ -60,18 +62,10 @@ float
 	g_fDebugDamageInterval = 0.0;
 #endif
 
-enum
-{
-	eUserId = 0,
-	eHitCount,
-
-	eDamageInfo_Size
-};
-
 int
 	g_iDamageSmoker[MAXPLAYERS + 1],
 	g_iLastNoticeTick[MAXPLAYERS + 1],
-	g_iTongueHitCount[MAXPLAYERS + 1][eDamageInfo_Size],
+	g_iFirstHitUserId[MAXPLAYERS + 1],
 	g_iTongueDragDamageTimerDurationOffset = -1,
 	g_iTongueDragDamageTimerTimeStampOffset = -1,
 	g_iTongueChokeDamageTimerTimeStampOffset = -1,
@@ -85,6 +79,7 @@ bool
 
 ConVar
 	g_hTongueDamageSoundInterval,
+	g_hSkipFirstDragOnChoke,
 	g_hTongueDragDamageInterval = null,
 	g_hTongueDragFirstDamageInterval = null,
 	g_hTongueDragFirstDamage = null,
@@ -117,6 +112,7 @@ public void OnPluginStart()
 	g_hTongueDragDamageInterval = CreateConVar("tongue_drag_damage_interval", sCvarVal, "How often the drag does damage. Allowed values: 0.01 - 15.0.", _, true, 0.01, true, 15.0);
 	g_hTongueDragFirstDamageInterval = CreateConVar("tongue_drag_first_damage_interval", "-1.0", "After how many seconds do we apply our first tick of damage? 0.0 - disable, max value - 15.0.", _, false, 0.0, true, 15.0);
 	g_hTongueDragFirstDamage = CreateConVar("tongue_drag_first_damage", "-1.0", "How much damage do we apply on the first tongue hit? 0.0 - disable", _, false, 0.0, true, 100.0);
+	g_hSkipFirstDragOnChoke = CreateConVar("tongue_skip_first_drag_on_choke", "0", "Cancel the pending first drag hit and start the normal choke timer if choking begins first.", _, true, 0.0, true, 1.0);
 	g_hTongueDamageContinuity = CreateConVar("tongue_damage_continuity", "0", "Preserve damage timer between drag <-> choke transitions. 0 = Vanilla behavior, 1 = carry over remaining time of the choke/drag to the next timer", _, true, 0.0, true, 1.0);
 
 	g_hTongueDamageSoundInterval = CreateConVar("tongue_damage_sound_interval", "0", "Minimum seconds between Smoker tongue hit notifications and sounds. 0 = every damage tick.", _, true, 0.0);
@@ -176,6 +172,7 @@ public void OnClientPutInServer(int iClient)
 	SDKHook(iClient, SDKHook_OnTakeDamagePost, Hook_OnTakeDamagePost);
 	g_iDamageSmoker[iClient] = 0;
 	g_iLastNoticeTick[iClient] = -1;
+	g_iFirstHitUserId[iClient] = 0;
 	g_fDragTimestampSnapshot[iClient] = -1.0;
 	g_bSnapshotValid[iClient] = false;
 	g_iTongueReleaseTick[iClient] = -1;
@@ -197,12 +194,13 @@ void Event_OnTongueGrab(Event hEvent, const char[] eName, bool bDontBroadcast)
 	int iVictim = GetClientOfUserId(hEvent.GetInt("victim"));
 	bool bIsHangingFromTongue = (GetEntProp(iVictim, Prop_Send, "m_isHangingFromTongue", 1) > 0);
 
-	if (!bIsHangingFromTongue) { // Dragging?
+	g_iFirstHitUserId[iVictim] = hEvent.GetInt("victim");
+	if (!bIsHangingFromTongue) {
 		SetDragDamageTimer(iVictim, GetFirstDamageInterval());
+	} else if (g_hSkipFirstDragOnChoke.BoolValue) {
+		g_iFirstHitUserId[iVictim] = 0;
 	}
 
-	g_iTongueHitCount[iVictim][eUserId] = hEvent.GetInt("victim");
-	g_iTongueHitCount[iVictim][eHitCount] = 0;
 	g_iLastNoticeTick[iVictim] = -1;
 
 #if DEBUG
@@ -227,23 +225,16 @@ Action Hook_OnTakeDamage(int iVictim, int &iAttacker, int &iInflictor, float &fD
 	// Both drag and choke send their hit notices inside this damage call.
 	g_iDamageSmoker[iVictim] = iAttacker;
 
-	// Stop dragging.
 	if (GetEntProp(iVictim, Prop_Send, "m_isHangingFromTongue", 1) > 0) {
 		return Plugin_Continue;
 	}
 
-	// Fix damage interval.
 	SetDragDamageTimer(iVictim, g_hTongueDragDamageInterval.FloatValue);
 
-	// First damage if cvar enabled.
-	g_iTongueHitCount[iVictim][eHitCount]++;
-	bool bFirstDamage = false;
-
-	if (g_hTongueDragFirstDamage.FloatValue > 0.0) {
-		if (g_iTongueHitCount[iVictim][eHitCount] == 1 && g_iTongueHitCount[iVictim][eUserId] == GetClientUserId(iVictim)) {
-			fDamage = g_hTongueDragFirstDamage.FloatValue;
-			bFirstDamage = true;
-		}
+	bool bFirstDamage = g_iFirstHitUserId[iVictim] == GetClientUserId(iVictim) && g_hTongueDragFirstDamage.FloatValue > 0.0;
+	g_iFirstHitUserId[iVictim] = 0;
+	if (bFirstDamage) {
+		fDamage = g_hTongueDragFirstDamage.FloatValue;
 	}
 
 #if DEBUG
@@ -313,8 +304,13 @@ MRESReturn Detour_OnStartHangingFromTongue_Post(int client, DHookParam hParams)
 	g_bSnapshotValid[client] = false;
 	g_fDragTimestampSnapshot[client] = -1.0;
 
-	// Player is already hanging
-	if (!bValid) {
+	if (!bValid || !GetEntProp(client, Prop_Send, "m_isHangingFromTongue", 1)) {
+		return MRES_Ignored;
+	}
+
+	// Keep the fresh choke timer instead of carrying over the longer opening drag delay.
+	if (g_hSkipFirstDragOnChoke.BoolValue && g_iFirstHitUserId[client] != 0) {
+		g_iFirstHitUserId[client] = 0;
 		return MRES_Ignored;
 	}
 
@@ -359,6 +355,7 @@ void Event_OnTongueRelease(Event hEvent, const char[] eName, bool bDontBroadcast
 	}
 
 	g_iTongueReleaseTick[iVictim] = GetGameTickCount();
+	g_iFirstHitUserId[iVictim] = 0;
 }
 
 void Event_OnChokeEnd(Event hEvent, const char[] eName, bool bDontBroadcast)

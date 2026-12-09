@@ -18,9 +18,11 @@ Taking damage, using pills and getting incapped have no separate penalties. The 
 
 ## Smoker
 
-After one second of dragging, the first tick deals 5 HP. Further dragging and choking deal 1 HP every 0.2 seconds, matching ZoneMod’s sustained rate of 5 HP per second. If choking starts before the first drag tick, choke damage starts at 1 HP.
+After one second of dragging, the Smoker deals 5 HP. If choking starts before that hit, the Smoker skips it for the rest of the grab and deals 1 HP after 0.2 seconds of choking.
 
-The infected team gets a hit notification on the first damage tick of each grab and at most once per second afterward. The ding and the native hit counter follow those notifications. Damage and scoring still update on every tick.
+After either opening, damage continues at 1 HP every 0.2 seconds, even when switching between dragging and choking.
+
+The infected team gets a hit notification on the first damage tick of each grab and at most once per second afterward. This doesn't match the real tick frequency, to avoid ugly sound spam.
 
 CompMod includes a modified `l4d2_smoker_drag_damage_interval` plugin. Install it after Competitive Rework. Set `tongue_damage_sound_interval` to the minimum number of seconds between notifications. CompMod uses `1.0`. The plugin default of `0` shows every hit.
 
