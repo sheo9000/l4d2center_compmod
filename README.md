@@ -18,7 +18,7 @@ Taking damage, using pills and getting incapped have no separate penalties. The 
 
 ## Smoker
 
-The first drag tick deals 3 HP after one second. Further dragging and choking deal 1 HP every 0.2 seconds, matching ZoneMod’s sustained rate of 5 HP per second. If choking starts before the first drag tick, choke damage starts at 1 HP.
+After one second of dragging, the first tick deals 5 HP. Further dragging and choking deal 1 HP every 0.2 seconds, matching ZoneMod’s sustained rate of 5 HP per second. If choking starts before the first drag tick, choke damage starts at 1 HP.
 
 The infected team gets a hit notification on the first damage tick of each grab and at most once per second afterward. The ding and the native hit counter follow those notifications. Damage and scoring still update on every tick.
 
