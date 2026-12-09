@@ -28,19 +28,25 @@ CompMod includes a modified `l4d2_smoker_drag_damage_interval` plugin. Install i
 
 ## SMGs
 
-The silenced SMG deals more damage up close. The Uzi has tighter spread and reloads faster. With continuous fire while standing still, its estimated damage per clip overtakes the silenced SMG at about 600 Source units.
+CompMod keeps the silenced SMG, Pump and Chrome settings from ZoneMod 2.9–2.9.1b. The Uzi gains less spread per shot (0.20° instead of 0.22°) and retains slightly more damage every 500 Source units (79% instead of 78%).
+
+The silenced SMG deals more damage up close. When firing continuously while standing still, the Uzi’s tighter spread gives it higher estimated DPS beyond about 600 Source units.
 
 | Setting | Uzi | Silenced SMG |
 | --- | ---: | ---: |
 | Damage per bullet | 22 | 25 |
 | Added spread per shot | 0.20° | 0.25° |
-| Damage retained per 500 Source units | 79% | 81% |
+| Base damage retained per 500 Source units | 79% | 81% |
 | Maximum range (Source units) | 2,500 | 2,200 |
 | Reload time | 1.9 s | 2.24 s |
 
+![Estimated DPS by distance, excluding reloads. The Uzi overtakes the silenced SMG at about 607 Source units.](docs/smg-dps.svg)
+
+The graph averages a full magazine aimed at the torso across nine infected types. Misses count as zero damage.
+
 Beyond 900 units, the silenced SMG has additional damage falloff that reaches zero at 2,200 units.
 
-CompMod replaces MP5 spawns with silenced SMGs and Desert Rifle spawns with Uzis.
+CompMod replaces MP5 spawns with silenced SMGs. The default replacement for the Desert Rifle is the Uzi, but map filters can allow either SMG.
 
 ## Credits
 
