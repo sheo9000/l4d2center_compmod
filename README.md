@@ -18,6 +18,8 @@ Taking damage, using pills and getting incapped have no separate penalties. The 
 
 ## Smoker
 
+Smoker damage applies gradually, -1 HP every 0.2 seconds instead of -5 HP every second.
+
 After one second of dragging, the Smoker deals 5 HP. If choking starts before that hit, the Smoker skips it for the rest of the grab and deals 1 HP after 0.2 seconds of choking.
 
 After either opening, damage continues at 1 HP every 0.2 seconds, even when switching between dragging and choking.
@@ -43,8 +45,6 @@ The silenced SMG deals more damage up close. When firing continuously while stan
 ![Estimated DPS by distance, excluding reloads. The Uzi overtakes the silenced SMG at about 607 Source units.](docs/smg-dps.svg)
 
 The graph averages a full magazine aimed at the torso across nine infected types. Misses count as zero damage.
-
-Beyond 900 units, the silenced SMG has additional damage falloff that reaches zero at 2,200 units.
 
 CompMod replaces MP5 spawns with silenced SMGs. The default replacement for the Desert Rifle is the Uzi, but map filters can allow either SMG.
 
