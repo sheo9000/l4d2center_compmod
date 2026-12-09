@@ -36,7 +36,8 @@ CompMod includes a modified `l4d2_smoker_drag_damage_interval` plugin. Install i
 
 ## SMGs
 
-CompMod keeps the silenced SMG, Pump and Chrome settings from ZoneMod 2.9–2.9.1b. The Uzi gains less spread per shot (0.20° instead of 0.22°) and retains slightly more damage every 500 Source units (79% instead of 78%).
+CompMod keeps the silenced SMG, Pump and Chrome settings from ZoneMod 2.9–2.9.1b. Uzi was slightly buffed.
+The Uzi gains less spread per shot (0.20° instead of 0.22°) and retains slightly more damage every 500 Source units (79% instead of 78%).
 
 The silenced SMG deals more damage up close. When firing continuously while standing still, the Uzi’s tighter spread gives it higher estimated DPS beyond about 600 Source units.
 
