@@ -18,11 +18,11 @@ Taking damage, using pills and getting incapped have no separate penalties. The 
 
 ## Tank frustration
 
-ZoneMod freezes Tank frustration for 4 seconds every time survivors retreat 7% of the map. CompMod grants 1 second per 220 flow units, so the same retreat distance earns the same freeze time on every map. This effectively stops Tank frustration from draining while survivors keep retreating at full green-health speed.
+ZoneMod freezes Tank frustration for 4 seconds every time survivors retreat 7% of the map. CompMod grants 1 second per 210 flow units, so the same retreat distance earns the same freeze time on every map. This effectively stops Tank frustration from draining while survivors keep retreating at full green-health speed.
 
 Each threshold counts once per fight, even if another Tank spawns or changes hands. Once all Tanks are dead, the next Tank starts a new fight with fresh thresholds.
 
-Install the included `l4d2_tankrage` plugin and translation file after Competitive Rework. CompMod sets `l4d2_tankrage_distance` to `220` and `l4d2_tankrage_freezetime` to `1.0`. Leaving distance at its default of `0` keeps ZoneMod's original Tank handling and percentage rule using `l4d2_tankrage_flowpercent`.
+Install the included `l4d2_tankrage` plugin and translation file after Competitive Rework. CompMod sets `l4d2_tankrage_distance` to `210` and `l4d2_tankrage_freezetime` to `1.0`. Leaving distance at its default of `0` keeps ZoneMod's original Tank handling and percentage rule using `l4d2_tankrage_flowpercent`.
 
 ## Smoker
 
