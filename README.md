@@ -1,4 +1,4 @@
-# CompMod v2.2
+# CompMod v2.3
 
 CompMod is L4D2Center’s competitive Versus configuration for Left 4 Dead 2.
 
@@ -15,6 +15,14 @@ Each survivor’s bonus depends on three things.
 A survivor starts with 100 HP, pills and two remaining incaps, for a total of 210 HP. A black-and-white survivor with 210 temporary HP and no pills would have the same bonus.
 
 Taking damage, using pills and getting incapped have no separate penalties. The bonus changes as your health, inventory and remaining incaps change. This includes temporary HP bleeding away over time.
+
+## Tank frustration
+
+ZoneMod freezes Tank frustration for 4 seconds every time survivors retreat 7% of the map. CompMod grants 1 second per 220 flow units, so the same retreat distance earns the same freeze time on every map. This effectively stops Tank frustration from draining while survivors keep retreating at full green-health speed.
+
+Each threshold counts once per fight, even if another Tank spawns or changes hands. Once all Tanks are dead, the next Tank starts a new fight with fresh thresholds.
+
+Install the included `l4d2_tankrage` plugin and translation file after Competitive Rework. CompMod sets `l4d2_tankrage_distance` to `220` and `l4d2_tankrage_freezetime` to `1.0`. Leaving distance at its default of `0` keeps ZoneMod's original Tank handling and percentage rule using `l4d2_tankrage_flowpercent`.
 
 ## Smoker
 
