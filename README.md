@@ -1,4 +1,4 @@
-# CompMod
+# CompMod v2.2
 
 CompMod is L4D2Center’s competitive Versus configuration for Left 4 Dead 2.
 
@@ -15,6 +15,14 @@ Each survivor’s bonus depends on three things.
 A survivor starts with 100 HP, pills and two remaining incaps, for a total of 210 HP. A black-and-white survivor with 210 temporary HP and no pills would have the same bonus.
 
 Taking damage, using pills and getting incapped have no separate penalties. The bonus changes as your health, inventory and remaining incaps change. This includes temporary HP bleeding away over time.
+
+## Smoker
+
+The first drag tick deals 3 HP after one second. Further dragging and choking deal 1 HP every 0.2 seconds, matching ZoneMod’s sustained rate of 5 HP per second. If choking starts before the first drag tick, choke damage starts at 1 HP.
+
+The infected team gets a hit notification on the first damage tick of each grab and at most once per second afterward. The ding and the native hit counter follow those notifications. Damage and scoring still update on every tick.
+
+CompMod includes a modified `l4d2_smoker_drag_damage_interval` plugin. Install it after Competitive Rework. Set `tongue_damage_sound_interval` to the minimum number of seconds between notifications. CompMod uses `1.0`. The plugin default of `0` shows every hit.
 
 ## SMGs
 
