@@ -1,4 +1,4 @@
-# CompMod v2.3
+# CompMod v2.4
 
 CompMod is L4D2Center’s competitive Versus configuration for Left 4 Dead 2.
 
@@ -6,15 +6,7 @@ Install it on top of [L4D2-Competitive-Rework](https://github.com/SirPlease/L4D2
 
 ## Scoring
 
-Each survivor’s bonus depends on three things.
-
-- Current health counts at face value, including temporary HP.
-- Carrying pills adds 50 HP.
-- Each remaining incap adds 30 HP.
-
-A survivor starts with 100 HP, pills and two remaining incaps, for a total of 210 HP. A black-and-white survivor with 210 temporary HP and no pills would have the same bonus.
-
-Taking damage, using pills and getting incapped have no separate penalties. The bonus changes as your health, inventory and remaining incaps change. This includes temporary HP bleeding away over time.
+CompMod calculates the same bonus as ZoneMod. It applies the bonus through the defib penalty to avoid rounding down to a multiple of four.
 
 ## Tank frustration
 
