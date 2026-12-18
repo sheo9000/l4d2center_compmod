@@ -20,7 +20,7 @@ Smoker damage applies gradually, -1 HP every 0.2 seconds instead of -5 HP every 
 
 After one second of dragging, the Smoker deals 5 HP. If choking starts before that hit, the Smoker skips it for the rest of the grab and deals 1 HP after 0.2 seconds of choking.
 
-After either opening, damage continues at 1 HP every 0.2 seconds, even when switching between dragging and choking.
+After either opening, damage continues at 1 HP every 0.2 seconds.
 
 The infected team gets a hit notification on the first damage tick of each grab and at most once per second afterward. This doesn't match the real tick frequency, to avoid ugly sound spam.
 
