@@ -47,6 +47,11 @@ The graph averages a full magazine aimed at the torso across nine infected types
 
 CompMod replaces MP5 spawns with silenced SMGs. The default replacement for the Desert Rifle is the Uzi, but map filters can allow either SMG.
 
+## Map fixes
+
+- **[Fatal Freight, map 4](cfg/stripper/compmod/maps/l4d2_ff04_plant.cfg)** — The event door disappears 3 seconds after survivors press the button, so a stuck door can’t block the route.
+- **[Diescraper Redux, map 4](cfg/stripper/compmod/maps/l4d2_diescraper4_top_361.cfg)** — When a Tank spawns on the helipad, the wind stops for at least 8 seconds, giving the Tank time to get off the pad.
+
 ## Credits
 
 The CompMod configuration is adapted from ZoneMod by Sir, with contributions from Visor, Jahze, ProdigySim, Vintik, CanadaRox, Blade, Tabun, Jacob, Forgetest, and A1m. The configuration is licensed under CC BY-SA.
