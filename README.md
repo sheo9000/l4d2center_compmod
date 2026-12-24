@@ -50,7 +50,9 @@ CompMod replaces MP5 spawns with silenced SMGs. The default replacement for the 
 ## Map fixes
 
 - **[Fatal Freight, map 4](cfg/stripper/compmod/maps/l4d2_ff04_plant.cfg)** — The event door disappears 3 seconds after survivors press the button, so a stuck door can’t block the route.
-- **[Diescraper Redux, map 4](cfg/stripper/compmod/maps/l4d2_diescraper4_top_361.cfg)** — When a Tank spawns on the helipad, the wind stops for at least 8 seconds, giving the Tank time to get off the pad.
+- **[Diescraper Redux, map 4](cfg/stripper/compmod/maps/l4d2_diescraper4_top_361.cfg)**
+  - When a Tank spawns on the helipad, the wind stops for at least 8 seconds, giving the Tank time to get off the pad.
+  - Invisible barriers above the sloped glass prevent stuck Tanks from being teleported outside the map. The barriers block survivors and special infected but let bullets pass through.
 
 ## Credits
 
