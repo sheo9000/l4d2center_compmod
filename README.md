@@ -47,12 +47,6 @@ The graph averages a full magazine aimed at the torso across nine infected types
 
 CompMod replaces MP5 spawns with silenced SMGs. The default replacement for the Desert Rifle is the Uzi, but map filters can allow either SMG.
 
-## Behavior of common infected
-
-The [`map_changes` plugin](addons/sourcemod/scripting/map_changes.sp) makes common infected avoid active map fires, including scripted fires. If fire blocks every route, commons may wait at the edge until the flames go out.
-
-Molotovs and gas cans are unaffected.
-
 ## Map fixes
 
 - **[Fatal Freight, map 4](cfg/stripper/compmod/maps/l4d2_ff04_plant.cfg)** — The event door disappears 3 seconds after survivors press the button, so a stuck door can’t block the route.
