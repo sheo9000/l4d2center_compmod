@@ -1,4 +1,4 @@
-# CompMod v2.4
+# CompMod v2.5
 
 CompMod is L4D2Center’s competitive Versus configuration for Left 4 Dead 2.
 
@@ -46,6 +46,12 @@ The silenced SMG deals more damage up close. When firing continuously while stan
 The graph averages a full magazine aimed at the torso across nine infected types. Misses count as zero damage.
 
 CompMod replaces MP5 spawns with silenced SMGs. The default replacement for the Desert Rifle is the Uzi, but map filters can allow either SMG.
+
+## Behavior of common infected
+
+The [`map_changes` plugin](addons/sourcemod/scripting/map_changes.sp) makes common infected avoid active map fires, including scripted fires. If fire blocks every route, commons may wait at the edge until the flames go out.
+
+Molotovs and gas cans are unaffected.
 
 ## Map fixes
 

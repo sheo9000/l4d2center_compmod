@@ -1,0 +1,34 @@
+"Games"
+{
+    "left4dead2"
+    {
+        "Signatures"
+        {
+            "FireSystem_GetFireDamageDimensions"
+            {
+                "library" "server"
+                "linux" "@_Z34FireSystem_GetFireDamageDimensionsP11CBaseEntityP6VectorS2_"
+            }
+            "Infected::Update"
+            {
+                "library" "server"
+                "linux" "@_ZN8Infected6UpdateEv"
+            }
+            "CNavMesh::DoesRayStayWithinMesh"
+            {
+                "library" "server"
+                "linux" "@_ZNK8CNavMesh21DoesRayStayWithinMeshERK6VectorS2_"
+            }
+            "INextBot::SetPosition"
+            {
+                "library" "server"
+                "linux" "@_ZN8INextBot11SetPositionERK6Vector"
+            }
+            "ZombieBotLocomotion::IsAreaTraversable"
+            {
+                "library" "server"
+                "linux" "@_ZNK19ZombieBotLocomotion17IsAreaTraversableEPK8CNavArea"
+            }
+        }
+    }
+}
