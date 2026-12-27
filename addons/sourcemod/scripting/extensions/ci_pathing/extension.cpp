@@ -239,6 +239,8 @@ void CIPathing::OnEntityCreated(CBaseEntity *entity, const char *name) {
 }
 
 void CIPathing::OnEntityDestroyed(CBaseEntity *entity) {
+    // SDKHooks can report a disconnect after the client entity is gone.
+    if (!entity) return;
     if (sources.erase(entity)) {
         // Never keep a deleted trigger's collision pointer until the next scan.
         for (Fire &fire : fires) {
