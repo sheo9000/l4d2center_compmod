@@ -59,6 +59,7 @@ Molotovs and gas cans are unaffected.
 - **[Diescraper Redux, map 4](cfg/stripper/compmod/maps/l4d2_diescraper4_top_361.cfg)**
   - When a Tank spawns on the helipad, the wind stops for at least 8 seconds, giving the Tank time to get off the pad.
   - Invisible barriers above the sloped glass prevent stuck Tanks from being teleported outside the map. The barriers block survivors and special infected but let bullets pass through.
+- **[Front of Survivors, map 4](cfg/stripper/compmod/maps/fos1m4_moors.cfg)** — An invisible barrier prevents survivors from crouching under the fence to enter the large field. Infected, bullets, and objects can still pass through the gap.
 
 ## Credits
 
