@@ -67,6 +67,7 @@ public APLRes:AskPluginLoad2(Handle:plugin, bool:late, String:error[], errMax)
     CreateNative("SMPlus_GetHealthBonus", Native_GetHealthBonus);
     CreateNative("SMPlus_GetDamageBonus", Native_GetDamageBonus);
     CreateNative("SMPlus_GetPillsBonus", Native_GetPillsBonus);
+    CreateNative("SMPlus_GetTotalBonus", Native_GetTotalBonus);
     CreateNative("SMPlus_GetMaxHealthBonus", Native_GetMaxHealthBonus);
     CreateNative("SMPlus_GetMaxDamageBonus", Native_GetMaxDamageBonus);
     CreateNative("SMPlus_GetMaxPillsBonus", Native_GetMaxPillsBonus);
@@ -220,6 +221,11 @@ int Native_GetMaxDamageBonus(Handle:plugin, numParams)
 int Native_GetPillsBonus(Handle:plugin, numParams)
 {
     return RoundToFloor(GetSurvivorPillBonus());
+}
+
+int Native_GetTotalBonus(Handle:plugin, numParams)
+{
+    return GetTotalBonus();
 }
 
 int Native_GetMaxPillsBonus(Handle:plugin, numParams)
@@ -438,7 +444,7 @@ public Action:L4D2_OnEndVersusModeRound(bool:countSurvivors)
 
 	new team = InSecondHalfOfRound();
 	new iSurvivalMultiplier = countSurvivors ? GetAliveSurvivorCount(false) : 0;
-	new bonus = iSurvivalMultiplier > 0 ? RoundToFloor(GetSurvivorHealthBonus() + GetSurvivorDamageBonus() + GetSurvivorPillBonus()) : 0;
+	new bonus = iSurvivalMultiplier > 0 ? GetTotalBonus() : 0;
 	fSurvivorBonus[team] = float(bonus);
 
 	// The engine subtracts one defib penalty for the whole team. Keep it set
@@ -507,6 +513,11 @@ Action:PrintRoundEndStats(Handle:timer)
 	}
 
 	return Plugin_Stop;
+}
+
+int GetTotalBonus()
+{
+	return RoundToFloor(GetSurvivorHealthBonus() + GetSurvivorDamageBonus() + GetSurvivorPillBonus());
 }
 
 Float:GetSurvivorHealthBonus()
