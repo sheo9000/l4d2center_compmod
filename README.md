@@ -34,11 +34,11 @@ Compared with [ZoneMod 2.9.2b](https://github.com/SirPlease/L4D2-Competitive-Rew
 | Maximum range (Source units) | 2,000 | 2,500 | 2,200 | 2,200 |
 | Reload time | 1.7 s | 1.9 s | 2.24 s | 2.24 s |
 
-In CompMod, the silenced SMG deals more damage up close. When firing continuously while standing still, the Uzi’s tighter spread gives it higher estimated DPS beyond about 600 Source units.
+The silenced SMG has higher sustained DPS up close in both mods. With reload time included, the Uzi overtakes it at about 284 Source units in ZoneMod and 381 in CompMod.
 
-![Estimated DPS by distance, excluding reloads. The Uzi overtakes the silenced SMG at about 607 Source units.](docs/smg-dps.svg)
+![Sustained DPS including reloads for the Uzi and silenced SMG in ZoneMod (dashed lines) and CompMod (solid lines).](docs/smg-dps.svg)
 
-The graph averages a full magazine aimed at the torso across nine infected types. Misses count as zero damage.
+The graph assumes you stand still, aim at the torso and fire each 50-round magazine until empty. It divides the expected damage per magazine by 3.125 seconds of firing plus a full reload. Damage is averaged across nine infected types, with misses counting as zero.
 
 ZoneMod includes the MP5 in its SMG pool and uses it as the default replacement for the Desert Rifle. CompMod replaces MP5 spawns with silenced SMGs and Desert Rifles with Uzis. Map filters can allow either CompMod SMG.
 
